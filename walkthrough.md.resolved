@@ -1,0 +1,28 @@
+# Edge AI Focus Tracker - Walkthrough
+
+The Edge AI focus tracking application has been securely built and tested! The application is fully client-side and requires no backend to track postures, keeping camera data completely private.
+
+## Architecture Highlights
+- **Framework**: Vite + React, styled using TailwindCSS v4 with a custom dark/glassmorphism design theme matching the Stitch screens.
+- **AI Core**: Google MediaPipe `BlazePose` and Camera Utils.
+- **Monetization**: PayPal React JS SDK (Subscriptions).
+
+## 1. Edge AI Posture Tracking
+The webcam feed streams directly to a hidden video element on the Dashboard and gets synced with the Canvas UI via `requestAnimationFrame`.
+
+- The [PostureTracker](file:///c:/Users/Hanpos/Desktop/Project/AI%20CODING/STAI/focus-app/src/lib/poseDetection.ts#12-157) analyzes landmarks in realtime (indexes 0, 11, and 12 for the nose and shoulders).
+- Using `math.atan2`, we calculate the head's angle relative to the midpoint of the shoulders. 
+- The study timer is linked to this tracker. If the user slumps, the angle drastically shifts from the expected `-90` degree baseline, pausing the timer and setting the state to `DISTRACTED`.
+
+## 2. Deepwork Quest Premium
+The premium screen routes to `/premium` and replicates the Stitch membership purchase design.
+- The `PayPalScriptProvider` handles loading the `@paypal/react-paypal-js` SDK asynchronously.
+- We used `intent="subscription"` and `vault="true"` on the Provider configuration.
+- The `PayPalButtons` component renders the Smart Button layout and hooks into `createSubscription` and `onApprove` to dispatch the recurring billing logic without leaving the page. 
+
+## Next Steps
+To run the setup:
+1. Navigate to the `focus-app` directory.
+2. Run `npm run dev`.
+3. Open `http://localhost:5173` in your browser.
+4. Click **Start Focus Session** to test the webcam loop, and visit the **Deepwork Quest** tab in the NavBar to verify the PayPal flow.
